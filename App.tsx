@@ -477,11 +477,14 @@ export default function App() {
     </div>
   );
 
+  // Skolappar's Kotten home button sits in the top-left corner: the back buttons start right of its 80 × 80 px
+  const KOTTEN_FREE = { marginLeft: 'calc(72px + env(safe-area-inset-left))' };
+
   const ThemeScreen = () => (
     <div className="flex flex-col min-h-screen bg-slate-900 p-4">
       {showMathModal && <MathModal />}
       <div className="flex items-center mb-6">
-        <button onClick={() => { if(!isMuted) playSound('click'); setScreen('menu'); }} className="p-3 bg-white/10 rounded-full hover:bg-white/20 active:scale-95 transition">
+        <button onClick={() => { if(!isMuted) playSound('click'); setScreen('menu'); }} className="p-3 bg-white/10 rounded-full hover:bg-white/20 active:scale-95 transition" style={KOTTEN_FREE}>
           <ArrowLeft size={32} />
         </button>
         <div className="ml-4">
@@ -547,7 +550,7 @@ export default function App() {
     <div className="flex flex-col h-screen bg-slate-800 touch-none overflow-hidden fixed inset-0">
       {/* Header */}
       <div className="flex items-center justify-between p-4 bg-slate-900 shadow-md z-20">
-        <button onClick={() => { if(!isMuted) playSound('click'); setScreen('theme'); }} className="p-3 bg-white/10 rounded-xl hover:bg-white/20 active:scale-95 transition">
+        <button onClick={() => { if(!isMuted) playSound('click'); setScreen('theme'); }} className="p-3 bg-white/10 rounded-xl hover:bg-white/20 active:scale-95 transition" style={KOTTEN_FREE}>
            <ArrowLeft size={24} />
         </button>
         <div className="flex gap-2 items-center">
