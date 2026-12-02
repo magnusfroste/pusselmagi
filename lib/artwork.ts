@@ -36,21 +36,32 @@ function stars(r: Rng, n: number, w: number, h: number, color: string) {
 }
 
 function animal(r: Rng, w: number, h: number, accents: string[]) {
+  // a sitting bear cub: big enough to fill the puzzle, with a body, a light muzzle and paws
   const cx = between(r, w * 0.25, w * 0.75);
-  const cy = between(r, h * 0.55, h * 0.72);
-  const body = between(r, 34, 52);
+  const head = between(r, w * 0.085, w * 0.11);
+  const cy = h * 0.86 - head * 3.1;
   const color = pick(r, accents);
-  const ear = between(r, 12, 22);
+  const light = '#fff3df';
+  const ear = head * 0.38;
+  const by = cy + head * 1.75;
   return `
-    <ellipse cx="${cx}" cy="${cy + body * 0.75}" rx="${body * 1.05}" ry="${body * 0.55}" fill="${pick(r, accents)}" opacity="0.55"/>
-    <circle cx="${cx}" cy="${cy}" r="${body}" fill="${color}"/>
-    <circle cx="${cx - body * 0.72}" cy="${cy - body * 0.7}" r="${ear}" fill="${color}"/>
-    <circle cx="${cx + body * 0.72}" cy="${cy - body * 0.7}" r="${ear}" fill="${color}"/>
-    <circle cx="${cx - body * 0.34}" cy="${cy - body * 0.12}" r="${body * 0.13}" fill="#1b1b1b"/>
-    <circle cx="${cx + body * 0.34}" cy="${cy - body * 0.12}" r="${body * 0.13}" fill="#1b1b1b"/>
-    <circle cx="${cx - body * 0.3}" cy="${cy - body * 0.18}" r="${body * 0.045}" fill="#fff"/>
-    <circle cx="${cx + body * 0.38}" cy="${cy - body * 0.18}" r="${body * 0.045}" fill="#fff"/>
-    <path d="M ${cx - body * 0.2} ${cy + body * 0.3} Q ${cx} ${cy + body * 0.52} ${cx + body * 0.2} ${cy + body * 0.3}" stroke="#1b1b1b" stroke-width="${body * 0.08}" fill="none" stroke-linecap="round"/>
+    <ellipse cx="${cx}" cy="${by + head * 1.15}" rx="${head * 1.3}" ry="${head * 0.3}" fill="#1b1b1b" opacity="0.12"/>
+    <ellipse cx="${cx}" cy="${by}" rx="${head * 1.05}" ry="${head * 1.2}" fill="${color}"/>
+    <ellipse cx="${cx}" cy="${by + head * 0.15}" rx="${head * 0.62}" ry="${head * 0.78}" fill="${light}" opacity="0.8"/>
+    <ellipse cx="${cx - head * 0.62}" cy="${by + head * 1.05}" rx="${head * 0.42}" ry="${head * 0.28}" fill="${color}"/>
+    <ellipse cx="${cx + head * 0.62}" cy="${by + head * 1.05}" rx="${head * 0.42}" ry="${head * 0.28}" fill="${color}"/>
+    <circle cx="${cx - head * 0.72}" cy="${cy - head * 0.72}" r="${ear}" fill="${color}"/>
+    <circle cx="${cx + head * 0.72}" cy="${cy - head * 0.72}" r="${ear}" fill="${color}"/>
+    <circle cx="${cx - head * 0.72}" cy="${cy - head * 0.72}" r="${ear * 0.5}" fill="${light}"/>
+    <circle cx="${cx + head * 0.72}" cy="${cy - head * 0.72}" r="${ear * 0.5}" fill="${light}"/>
+    <circle cx="${cx}" cy="${cy}" r="${head}" fill="${color}"/>
+    <ellipse cx="${cx}" cy="${cy + head * 0.35}" rx="${head * 0.42}" ry="${head * 0.32}" fill="${light}"/>
+    <ellipse cx="${cx}" cy="${cy + head * 0.22}" rx="${head * 0.14}" ry="${head * 0.1}" fill="#1b1b1b"/>
+    <circle cx="${cx - head * 0.36}" cy="${cy - head * 0.15}" r="${head * 0.12}" fill="#1b1b1b"/>
+    <circle cx="${cx + head * 0.36}" cy="${cy - head * 0.15}" r="${head * 0.12}" fill="#1b1b1b"/>
+    <circle cx="${cx - head * 0.32}" cy="${cy - head * 0.2}" r="${head * 0.04}" fill="#fff"/>
+    <circle cx="${cx + head * 0.4}" cy="${cy - head * 0.2}" r="${head * 0.04}" fill="#fff"/>
+    <path d="M ${cx - head * 0.16} ${cy + head * 0.42} Q ${cx} ${cy + head * 0.56} ${cx + head * 0.16} ${cy + head * 0.42}" stroke="#1b1b1b" stroke-width="${head * 0.06}" fill="none" stroke-linecap="round"/>
   `;
 }
 
